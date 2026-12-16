@@ -7,6 +7,7 @@ export interface UserPublic {
   id: string;
   username: string;
   email: string;
+  avatarUrl: string | null;
   lastSeenAt: string | null;
   createdAt: string;
 }
@@ -22,6 +23,7 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>;
   register: (username: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateUser: (user: UserPublic) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -68,7 +70,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, updateUser: setUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -4,6 +4,7 @@ export interface UserPublic {
   id: string;
   username: string;
   email: string;
+  avatarUrl: string | null;
   lastSeenAt: string | null;
   createdAt: string;
 }
@@ -11,7 +12,10 @@ export interface UserPublic {
 export interface RoomDTO {
   id: string;
   name: string | null;
+  description: string | null;
   isGroup: boolean;
+  memberCount: number;
+  otherUsername?: string | null;
   createdAt: string;
 }
 
@@ -19,6 +23,7 @@ export interface MessageDTO {
   id: string;
   roomId: string;
   senderId: string;
+  senderUsername?: string;
   content: string;
   createdAt: string;
 }
